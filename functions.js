@@ -163,8 +163,54 @@ function drawVader(x, y) {
         ctx.beginPath();
         ctx.arc(x + 17, y - 12, 14, Math.PI, 0);
         ctx.fill();
+
         ctx.globalAlpha=1.0;
         ctx.restore();
+
+        if (dmgdTimer != 0) {
+            ctx.fillStyle = "#FF3131A6"
+            ctx.fillRect(x - 8, y + 10, 50, 60); 
+            
+            ctx.fillRect(x + 2, y + 45, 12, 35); 
+            ctx.fillRect(x + 21, y + 45, 12, 35);
+
+            ctx.fillRect(x, y, 35, 55);
+
+            ctx.fillRect(x, y + 10, 35, 20); 
+            
+            ctx.fillRect(x + 5, y + 14, 3, 3);
+            ctx.fillRect(x + 27, y + 14, 3, 3);
+            ctx.fillRect(x + 5, y + 22, 3, 3);
+            ctx.fillRect(x + 27, y + 22, 3, 3);
+
+
+            ctx.fillRect(x - 12, y + 8, 10, 35); 
+            ctx.fillRect(x + 37, y + 8, 10, 35); 
+            // Bracers (Metal guards on wrists)
+            ctx.fillRect(x - 12, y + 30, 10, 10);
+            ctx.fillRect(x + 37, y + 30, 10, 10);
+
+            ctx.fillRect(x - 2, y, 39, 12);
+
+            ctx.beginPath();
+            ctx.arc(x + 17, y - 10, 14, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(x + 17, y - 12, 18, Math.PI, 0);
+            ctx.fill();
+            ctx.fillRect(x - 1, y - 12, 6, 22); 
+            ctx.fillRect(x + 30, y - 12, 6, 22);
+            
+            ctx.beginPath();
+            ctx.arc(x + 17, y - 12, 14, Math.PI, 0);
+            ctx.fill();
+
+            ctx.globalAlpha=1.0;
+            ctx.restore();
+
+            dmgdTimer--;
+        }
 
     } else if (char === "knight") {
         ctx.fillStyle = '#7f8c8d';
@@ -217,6 +263,50 @@ function drawVader(x, y) {
         ctx.globalAlpha=1.0;
         ctx.restore();
 
+        if (dmgdTimer != 0) {
+            ctx.fillStyle = "#FF3131A6";
+
+            ctx.fillRect(x, y + 45, 15, 35); 
+            ctx.fillRect(x + 20, y + 45, 15, 35);
+
+            ctx.fillRect(x - 10, y - 5, 15, 15); 
+            ctx.fillRect(x + 30, y - 5, 15, 15); 
+            
+            ctx.fillRect(x - 5, y, 45, 50);
+
+            ctx.fillRect(x + 5, y + 10, 25, 30);
+            ctx.fillRect(x + 10, y + 15, 15, 2);
+            ctx.fillRect(x + 10, y + 25, 15, 2);
+
+
+            ctx.fillRect(x - 15, y + 10, 10, 35); 
+            ctx.fillRect(x + 40, y + 10, 10, 35); 
+            // Heavy Gauntlets
+            ctx.fillRect(x - 15, y + 35, 12, 12);
+            ctx.fillRect(x + 38, y + 35, 12, 12);
+
+            // Square boots
+            ctx.fillRect(x - 2, y + 75, 17, 10);
+            ctx.fillRect(x + 20, y + 75, 17, 10);
+
+
+            ctx.fillRect(x + 2, y - 35, 30, 35); 
+            
+            ctx.fillRect(x + 5, y - 25, 24, 4); 
+            
+            ctx.fillRect(x + 18, y - 15, 2, 2);
+            ctx.fillRect(x + 22, y - 15, 2, 2);
+            ctx.fillRect(x + 18, y - 10, 2, 2);
+            ctx.fillRect(x + 22, y - 10, 2, 2);
+
+            ctx.fillRect(x + 15, y - 40, 5, 8);
+        
+            ctx.globalAlpha=1.0;
+            ctx.restore();
+
+            dmgdTimer--;
+        }
+
     } else if (char === "bard") {
         ctx.fillStyle = '#34495e';
         ctx.fillRect(x, y + 45, 15, 35);
@@ -251,6 +341,36 @@ function drawVader(x, y) {
         ctx.globalAlpha = 1.0;
         ctx.restore();
 
+        if (dmgdTimer != 0) {
+            ctx.fillStyle = "#FF3131A6";
+
+            ctx.fillRect(x, y + 45, 15, 35);
+            ctx.fillRect(x + 20, y + 45, 15, 35);
+            
+            ctx.fillRect(x - 2, y + 75, 17, 10);
+            ctx.fillRect(x + 20, y + 75, 17, 10);
+
+            ctx.fillRect(x - 5, y, 45, 60); 
+
+            ctx.fillRect(x - 15, y + 10, 10, 35);
+            ctx.fillRect(x + 40, y + 10, 10, 35);
+
+            ctx.fillRect(x - 15, y + 35, 12, 12);
+            ctx.fillRect(x + 38, y + 35, 12, 12);
+
+            ctx.fillRect(x + 2, y - 30, 30, 30);
+            
+            ctx.fillRect(x - 5, y - 30, 45, 10); 
+            ctx.fillRect(x + 5, y - 45, 25, 15);
+
+            ctx.fillRect(x + 25, y - 55, 4, 15);
+            ctx.fillRect(x + 22, y - 50, 4, 10);
+
+            ctx.globalAlpha = 1.0;
+            ctx.restore();
+
+            dmgdTimer--;
+        }
     } else if (char === "ranger") {
         
         if (!bowEquipped) {
@@ -341,6 +461,81 @@ function drawVader(x, y) {
 
         ctx.globalAlpha=1.0;
         ctx.restore();
+
+        if (dmgdTimer != 0) {
+            ctx.fillStyle = "#FF3131A6";
+            ctx.strokeStyle = "#FF3131A6";
+
+            if (!bowEquipped) {
+                ctx.fillRect(x-20, y-8, 4, 58);
+                ctx.fillRect(x-18, y-8, 5, 4);
+                ctx.fillRect(x-18, y+46, 5, 4);
+                ctx.lineWidth = 1;
+                ctx.beginPath(); ctx.moveTo(x-15, y-5); ctx.lineTo(x-15, y+50); ctx.stroke();
+            }
+            
+            // Quiver
+            ctx.fillRect(x+33, y-14, 8, 20);
+
+            if (arrowCounter != 0) {
+                ctx.fillRect(x+35, y-22, 2, 9);
+                if (arrowCounter != 1) ctx.fillRect(x+38, y-20, 2, 7);
+                ctx.fillRect(x+35, y-22, 2, 3);
+                if (arrowCounter != 1) ctx.fillRect(x+38, y-20, 2, 3);
+            }
+            
+            // Arms
+            ctx.fillRect(x-14, y+10, 10, 34);
+            ctx.fillRect(x+40, y+10, 10, 34);
+            
+            // Bracers
+            ctx.fillRect(x-14, y+30, 11, 14);
+            ctx.fillRect(x+39, y+30, 11, 14);
+            
+            // Body
+            ctx.fillRect(x-4, y, 44, 58);
+            
+            // Chest leather
+            ctx.fillRect(x+5, y+8, 26, 28);
+            ctx.fillRect(x+6, y+9, 24, 7);
+            ctx.beginPath(); ctx.moveTo(x+18,y+10); ctx.lineTo(x+18,y+34); ctx.stroke();
+            // Shoulder straps
+            ctx.fillRect(x+2, y+6, 7, 5);
+            ctx.fillRect(x+27, y+6, 7, 5);
+            
+            // Belt
+            ctx.fillRect(x-4, y+54, 44, 5);
+            ctx.fillRect(x+15, y+55, 7, 3);
+            
+            // Legs
+            ctx.fillRect(x+1,  y+58, 14, 22);
+            ctx.fillRect(x+21, y+58, 14, 22);
+
+            // gap
+            ctx.fillRect(x+13, y+58, 10, 8);
+            
+            // Boots
+            ctx.fillRect(x-1, y+78, 16, 9);
+            ctx.fillRect(x+21, y+78, 16, 9);
+            
+            // Face
+            ctx.fillRect(x+9, y-24, 17, 24);
+            
+            // Eyes
+            ctx.fillRect(x+11, y-17, 4, 3);
+            ctx.fillRect(x+20, y-17, 4, 3);
+            
+            // Hood
+            ctx.fillRect(x+3,  y-34, 29, 12);
+            ctx.fillRect(x+3,  y-24, 7, 24);
+            ctx.fillRect(x+25, y-24, 7, 24);
+            ctx.fillRect(x+4,  y-33, 27, 4);
+
+            ctx.globalAlpha=1.0;
+            ctx.restore();
+
+            dmgdTimer--;
+        }
     } else if (char === "fighter") {
         if (dmgdTimer == 0) {
             ctx.drawImage(document.getElementById("fighter"),x-25,y-25,80,150);
@@ -377,35 +572,70 @@ function drawVader(x, y) {
         ctx.globalAlpha=1.0;
         ctx.restore();
     } else if (char === 'monk') {
-  ctx.fillStyle = '#5d4037'; 
-  ctx.fillRect(x - 2, y - 38, 3, 38);
+        ctx.fillStyle = '#5d4037'; 
+        ctx.fillRect(x - 2, y - 38, 3, 38);
 
-  ctx.fillStyle = '#f1c27d'; 
-  ctx.fillRect(x + 9, y - 36, 12, 10);
-  ctx.fillRect(x + 5, y - 26, 10, 4);
-  ctx.fillRect(x, y - 26, 5, 12); 
-  ctx.fillRect(x + 25, y - 18, 6, 4); 
-  ctx.fillRect(x + 5, y - 4, 7, 4);
-  ctx.fillRect(x + 18, y - 4, 7, 4); 
+        ctx.fillStyle = '#f1c27d'; 
+        ctx.fillRect(x + 9, y - 36, 12, 10);
+        ctx.fillRect(x + 5, y - 26, 10, 4);
+        ctx.fillRect(x, y - 26, 5, 12); 
+        ctx.fillRect(x + 25, y - 18, 6, 4); 
+        ctx.fillRect(x + 5, y - 4, 7, 4);
+        ctx.fillRect(x + 18, y - 4, 7, 4); 
 
-  ctx.fillStyle = '#d35400';
-  ctx.fillRect(x + 15, y - 26, 10, 4);
-  ctx.fillRect(x + 5, y - 22, 20, 8);
-  ctx.fillRect(x + 25, y - 26, 6, 8);
-  ctx.fillRect(x + 5, y - 10, 20, 6);
+        ctx.fillStyle = '#d35400';
+        ctx.fillRect(x + 15, y - 26, 10, 4);
+        ctx.fillRect(x + 5, y - 22, 20, 8);
+        ctx.fillRect(x + 25, y - 26, 6, 8);
+        ctx.fillRect(x + 5, y - 10, 20, 6);
 
-  ctx.fillStyle = '#1a1a1a';
-  ctx.fillRect(x + 4, y - 14, 22, 4);
+        ctx.fillStyle = '#1a1a1a';
+        ctx.fillRect(x + 4, y - 14, 22, 4);
 
-  ctx.fillStyle = '#5d4037';
-  ctx.fillRect(x + 7, y - 20, 16, 2);
-  ctx.fillRect(x + 14, y - 18, 2, 3);
+        ctx.fillStyle = '#5d4037';
+        ctx.fillRect(x + 7, y - 20, 16, 2);
+        ctx.fillRect(x + 14, y - 18, 2, 3);
 
-  ctx.fillStyle = '#1a1a1a';
-  ctx.fillRect(x + 11, y - 32, 2, 2); 
-  ctx.fillRect(x + 17, y - 32, 2, 2); 
+        ctx.fillStyle = '#1a1a1a';
+        ctx.fillRect(x + 11, y - 32, 2, 2); 
+        ctx.fillRect(x + 17, y - 32, 2, 2); 
         ctx.globalAlpha=1.0;
         ctx.restore();
+
+        if (dmgdTimer != 0) {
+            ctx.fillStyle = "#FF3131A6";
+            
+            ctx.fillRect(x - 2, y - 38, 3, 38);
+
+            
+            ctx.fillRect(x + 9, y - 36, 12, 10);
+            ctx.fillRect(x + 5, y - 26, 10, 4);
+            ctx.fillRect(x, y - 26, 5, 12); 
+            ctx.fillRect(x + 25, y - 18, 6, 4); 
+            ctx.fillRect(x + 5, y - 4, 7, 4);
+            ctx.fillRect(x + 18, y - 4, 7, 4); 
+
+            
+            ctx.fillRect(x + 15, y - 26, 10, 4);
+            ctx.fillRect(x + 5, y - 22, 20, 8);
+            ctx.fillRect(x + 25, y - 26, 6, 8);
+            ctx.fillRect(x + 5, y - 10, 20, 6);
+
+            
+            ctx.fillRect(x + 4, y - 14, 22, 4);
+
+            
+            ctx.fillRect(x + 7, y - 20, 16, 2);
+            ctx.fillRect(x + 14, y - 18, 2, 3);
+
+            
+            ctx.fillRect(x + 11, y - 32, 2, 2); 
+            ctx.fillRect(x + 17, y - 32, 2, 2); 
+            ctx.globalAlpha=1.0;
+            ctx.restore();
+
+            dmgdTimer--;
+        }
     } else if (char === 'barbarian') {
                 ctx.fillStyle = '#7f8c8d';
         ctx.fillRect(x, y + 45, 15, 35); 
