@@ -54,7 +54,7 @@ let chars = [
 const chris = {
     name: "Chris",
     src: "media/chris.png",
-    desc: "The most powerful character. Is nearly invincible, and uses his coffee mug to launch splashes of coffee at the enemies."
+    desc: "The most powerful character. Has infinite health, and uses his coffee mug to launch splashes of coffee at the enemies."
 }
 
 const charImg = document.getElementById("charImg").getElementsByTagName("img")[0];
