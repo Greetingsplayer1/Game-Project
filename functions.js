@@ -40,6 +40,25 @@ function inShop() {
     } 
 }
 
+function inHazard() {
+    const x = posX;
+    const y = posY;
+
+    for (let obj of mapHazards) {
+        if (x < obj.x + obj.w &&
+        x > obj.x &&
+        y < obj.y + obj.h &&
+        y > obj.y) {
+
+            if (damageCooldown === 0) {
+                playerHP -= 5;
+                dmgdTimer = 15;
+                damageCooldown = 30; 
+            }
+        }
+    } 
+}
+
 function canRender(x,y) {
     if (x < posX + renderDist &&
         x > posX - renderDist &&
@@ -75,9 +94,9 @@ function chooseChar(choice) {
         playerBaseHP = 250;
         playerHP = 250;
     } else if (choice === "chris") {
-        playerMaxHP = 10000000000000000000000000000000000000;
-        playerBaseHP = 10000000000000000000000000000000000000;
-        playerHP = 10000000000000000000000000000000000000;
+        playerMaxHP = Infinity;
+        playerBaseHP = Infinity;
+        playerHP = Infinity;
     }
 
     if (choice === "ranger") {
@@ -104,10 +123,6 @@ function chooseChar(choice) {
     playing = true;
     animate();
 }
-
-
-
-
 
 function drawVader(x, y) {
     ctx.save();
@@ -1248,6 +1263,12 @@ function animate() {
             mapObjects.forEach(obj => {
                 ctx.strokeRect(obj.x, obj.y, obj.w, obj.h);
             });
+
+            ctx.strokeStyle = "orange";
+            
+            mapHazards.forEach(obj => {
+                ctx.strokeRect(obj.x, obj.y, obj.w, obj.h);
+            });
         }
 
         ctx.strokeStyle = "yellow";
@@ -1257,6 +1278,7 @@ function animate() {
         });
 
         inShop();
+        inHazard();
 
          miniBossEnemies.forEach(enemy => {
             if (enemy.isDead) return;
@@ -1318,10 +1340,7 @@ function animate() {
                 playerHP -= 10;
                 damageCooldown = 30; 
                 
-                if (playerHP <= 0) {
-                    playerHP = 0;
-                    isGameOver = true;
-                }
+
             }
             
             ctx.save();
@@ -1495,12 +1514,7 @@ function animate() {
 
                 if (isColliding && !enemy.isDead && damageCooldown === 0) {
                     playerHP -= 30;
-                    damageCooldown = 25; 
-                    
-                    if (playerHP <= 0) {
-                        playerHP = 0;
-                        isGameOver = true;
-                    }
+                    damageCooldown = 25;
                 }
                 
                 ctx.save();
@@ -1607,11 +1621,6 @@ function animate() {
                 playerHP -= 10;
                 dmgdTimer = 15;
                 damageCooldown = 30; 
-                
-                if (playerHP <= 0) {
-                    playerHP = 0;
-                    isGameOver = true;
-                }
             }
             
             ctx.save();
@@ -1863,6 +1872,11 @@ function animate() {
             ctx.fillText("XP: " + xp, 785, 40);
             ctx.fillText("Level: " + level, 695, 40);
         }
+
+        if (playerHP <= 0) {
+            playerHP = 0;
+            isGameOver = true;
+        }
         
         if (isGameOver) {
             ctx.fillStyle = "rgba(0, 0, 0, 0.8)";
@@ -1942,7 +1956,6 @@ function animate() {
             document.getElementById("imgHolder").style.display = "none";
             pictShow = false;
         }
-        
     }
     requestAnimationFrame(animate)
 }
